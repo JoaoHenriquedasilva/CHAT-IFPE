@@ -10,12 +10,7 @@ package com.example.chatifpe.model;
  * teste
  */
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.Column;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "td_estudante")
@@ -32,14 +27,23 @@ public class Estudante {
     
     @Column(nullable = false,unique = true, length = 20)
     private String matricula;
+
+    @Column(nullable = false)
+    private String senha;
+
+    @ManyToOne
+    @JoinColumn(name = "sala_id", nullable = false)
+    private Sala sala;
     
     public Estudante(){
         
     }
-    public Estudante(String nome, String email, String matricula){
+    public Estudante(String nome, String email, String matricula, String senha, Sala sala){
         this.nome = nome;
         this.email = email;
         this.matricula = matricula;
+        this.senha = senha;
+        this.sala = sala;
     }
     
     public Long getId(){
@@ -66,7 +70,22 @@ public class Estudante {
     public void setMatricula(String matricula){
         this.matricula = matricula;
     }
-    
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
+    }
+
+    public Sala getSala() {
+        return sala;
+    }
+
+    public void setSala(Sala sala) {
+        this.sala = sala;
+    }
     
     
 }   
