@@ -1,0 +1,72 @@
+body {
+    background-color: #f4f6f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+body.auth-body {
+    justify-content: center;
+    align-items: center;
+}
+
+body.auth-body main {
+    flex: initial;
+    margin: auto;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.btn-ifpe {
+    background-color: #2e7d32;
+    color: white;
+}
+
+.btn-ifpe:hover {
+    background-color: #1b5e20;
+    color: white;
+}
+.chat-container {
+    height: 70vh;
+}
+
+#chat-messages {
+    background-color: #f8f9fa;
+}
+
+.message-bubble {
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    word-wrap: break-word;
+}
+
+.message-mine {
+    align-self: flex-end;
+    background-color: #2e7d32;
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.message-other {
+    align-self: flex-start;
+    background-color: #ffffff;
+    color: #212529;
+    border: 1px solid #dee2e6;
+    border-bottom-left-radius: 2px;
+}
+
+.message-info {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
