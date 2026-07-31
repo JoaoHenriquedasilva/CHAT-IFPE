@@ -24,6 +24,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/estudantes/**", "/api/salas/**", "/api/auth/**").permitAll()
                         .requestMatchers("/ws/**").permitAll()
+                        .requestMatchers("/", "/index.html", "/salas.html", "/chat.html", "/css/**", "/js/**").permitAll()
                         .anyRequest().authenticated()
                 );
 
