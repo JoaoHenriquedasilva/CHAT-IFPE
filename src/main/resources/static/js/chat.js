@@ -23,6 +23,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const formMensagem = document.getElementById('form-mensagem');
     const inputMensagem = document.getElementById('input-mensagem');
 
+    const textoInfoSala = document.getElementById('texto-info-sala');
+    const textareaInfoSala = document.getElementById('textarea-info-sala');
+    const viewInfoContainer = document.getElementById('view-info-container');
+    const editInfoContainer = document.getElementById('edit-info-container');
+    const btnEditarInfo = document.getElementById('btn-editar-info');
+    const btnCancelarEdit = document.getElementById('btn-cancelar-edit');
+    const btnSalvarInfo = document.getElementById('btn-salvar-info');
+
     let stompClient = null;
 
     function conectar() {
@@ -91,6 +99,65 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+
+    const btnInfoSala = document.getElementById('btn-info-sala');
+
+    if (btnInfoSala) {
+        btnInfoSala.addEventListener('click', () => {
+            carregarInformacoesSala();
+        });
+    }
+
+    async function carregarInformacoesSala() {
+        try {
+            const res = await fetch(`/api/salas/${sala.id}`);
+            if (res.ok) {
+                const salaDados = await res.json();
+                if (salaDados.informacoesFixas && salaDados.informacoesFixas.trim() !== '') {
+                    textoInfoSala.innerText = salaDados.informacoesFixas;
+                } else {
+                    textoInfoSala.innerText = 'Nenhuma informação fixa cadastrada para esta sala ainda.';
+                }
+            }
+        } catch (err) {
+            console.error('Erro ao carregar informações da sala:', err);
+        }
+    }
+
+    btnEditarInfo.addEventListener('click', () => {
+        textareaInfoSala.value = textoInfoSala.innerText.includes('Nenhuma informação') ? '' : textoInfoSala.innerText;
+        viewInfoContainer.classList.add('d-none');
+        editInfoContainer.classList.remove('d-none');
+    });
+
+    btnCancelarEdit.addEventListener('click', () => {
+        editInfoContainer.classList.add('d-none');
+        viewInfoContainer.classList.remove('d-none');
+    });
+
+    btnSalvarInfo.addEventListener('click', async () => {
+        const novoTexto = textareaInfoSala.value.trim();
+
+        try {
+            const res = await fetch(`/api/salas/${sala.id}/informacoes`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ informacoesFixas: novoTexto })
+            });
+
+            if (res.ok) {
+                textoInfoSala.innerText = novoTexto || 'Nenhuma informação fixa cadastrada para esta sala ainda.';
+                editInfoContainer.classList.add('d-none');
+                viewInfoContainer.classList.remove('d-none');
+            } else {
+                alert('Erro ao salvar as informações da sala.');
+            }
+        } catch (err) {
+            console.error('Erro ao atualizar informações:', err);
+        }
+    });
+
+    carregarInformacoesSala();
     carregarHistorico().then(() => {
         conectar();
     });
