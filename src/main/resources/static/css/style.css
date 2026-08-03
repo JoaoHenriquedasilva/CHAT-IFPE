@@ -1,14 +1,43 @@
+/* Variáveis para suporte a temas */
+:root {
+    --bg-body: #f4f6f9;
+    --bg-card: #ffffff;
+    --text-color: #212529;
+    --text-muted: #6c757d;
+    --bg-footer: #ffffff;
+    --chat-bg: #f8f9fa;
+    --msg-other-bg: #ffffff;
+    --msg-other-text: #212529;
+    --msg-other-border: #dee2e6;
+}
+
+[data-bs-theme="dark"] {
+    --bg-body: #121212;
+    --bg-card: #1e1e1e;
+    --text-color: #f8f9fa;
+    --text-muted: #adb5bd;
+    --bg-footer: #1e1e1e;
+    --chat-bg: #181818;
+    --msg-other-bg: #2a2a2a;
+    --msg-other-text: #f8f9fa;
+    --msg-other-border: #3d3d3d;
+}
+
+/* Estilo Base da Aplicação */
 body {
-    background-color: #f4f6f9;
+    background-color: var(--bg-body);
+    color: var(--text-color);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 main {
     flex: 1;
 }
 
+/* Ajustes Específicos para Telas de Login/Cadastro (index.html) */
 body.auth-body {
     justify-content: center;
     align-items: center;
@@ -19,29 +48,64 @@ body.auth-body main {
     margin: auto;
 }
 
+/* Tipografia e Textos */
+h1, h2, h3, h4, h5, h6, .text-dark {
+    color: var(--text-color);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+/* Cards e Autenticação */
 .auth-card {
     width: 100%;
     max-width: 450px;
+}
+
+.card {
+    background-color: var(--bg-card);
+    color: var(--text-color);
     border: none;
     border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-footer {
+    background-color: var(--bg-card);
+    border-color: var(--msg-other-border);
+}
+
+/* Componentes do Layout */
+footer.app-footer {
+    background-color: var(--bg-footer);
+    border-color: var(--msg-other-border);
 }
 
 .btn-ifpe {
     background-color: #2e7d32;
-    color: white;
+    color: #ffffff;
 }
 
 .btn-ifpe:hover {
     background-color: #1b5e20;
-    color: white;
+    color: #ffffff;
 }
+
+/* Estilos da Interface de Chat */
 .chat-container {
     height: 70vh;
 }
 
 #chat-messages {
-    background-color: #f8f9fa;
+    background-color: var(--chat-bg);
+}
+
+/* Pílula de Sistema ("Você se conectou...") */
+.system-badge {
+    background-color: var(--msg-other-bg);
+    color: var(--text-color);
+    border: 1px solid var(--msg-other-border);
 }
 
 .message-bubble {
@@ -54,15 +118,15 @@ body.auth-body main {
 .message-mine {
     align-self: flex-end;
     background-color: #2e7d32;
-    color: white;
+    color: #ffffff;
     border-bottom-right-radius: 2px;
 }
 
 .message-other {
     align-self: flex-start;
-    background-color: #ffffff;
-    color: #212529;
-    border: 1px solid #dee2e6;
+    background-color: var(--msg-other-bg);
+    color: var(--msg-other-text);
+    border: 1px solid var(--msg-other-border);
     border-bottom-left-radius: 2px;
 }
 
