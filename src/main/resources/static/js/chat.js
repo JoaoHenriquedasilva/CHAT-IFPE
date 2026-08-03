@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
 
         chatMessages.appendChild(messageDiv);
-        chatMessages.scrollTop = chatMessages.scrollHeight; // Rolagem automática para a última mensagem
+        chatMessages.scrollTop = chatMessages.scrollHeight; // Rolagem automática
     }
 
     function escapeHtml(text) {
@@ -79,5 +79,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    conectar();
+    async function carregarHistorico() {
+        try {
+            const res = await fetch(`/api/salas/${sala.id}/mensagens`);
+            if (res.ok) {
+                const mensagens = await res.json();
+                mensagens.forEach(msg => exibirMensagem(msg));
+            }
+        } catch (err) {
+            console.error('Erro ao carregar histórico:', err);
+        }
+    }
+
+    carregarHistorico().then(() => {
+        conectar();
+    });
 });
