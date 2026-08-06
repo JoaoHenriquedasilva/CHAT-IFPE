@@ -21,7 +21,7 @@ public class SalaController {
 
     @GetMapping
     public List<Sala> listarTodas() {
-        return salaRepository.findAll();
+        return salaRepository.findAllByOrderByIdAsc();
     }
 
     @GetMapping("/{id}")
