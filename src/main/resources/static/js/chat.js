@@ -1,8 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
     const usuarioSalvo = localStorage.getItem('usuarioLogado');
     const salaSalva = sessionStorage.getItem('salaAtiva');
+    const token = localStorage.getItem('token');
 
-    if (!usuarioSalvo || !salaSalva) {
+    if (!usuarioSalvo || !salaSalva || !token) {
         window.location.href = '/salas.html';
         return;
     }
@@ -15,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('btn-logout').addEventListener('click', () => {
         localStorage.removeItem('usuarioLogado');
+        localStorage.removeItem('token');
         sessionStorage.removeItem('salaAtiva');
         window.location.href = '/index.html';
     });
@@ -39,7 +41,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         stompClient.debug = null;
 
-        stompClient.connect({}, () => {
+        const headers = {
+            'Authorization': `Bearer ${token}`
+        };
+
+        stompClient.connect(headers, () => {
             stompClient.subscribe(`/topic/sala/${sala.id}`, (resposta) => {
                 const mensagem = JSON.parse(resposta.body);
                 exibirMensagem(mensagem);
@@ -89,7 +95,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function carregarHistorico() {
         try {
-            const res = await fetch(`/api/salas/${sala.id}/mensagens`);
+            const res = await fetch(`/api/salas/${sala.id}/mensagens`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
             if (res.ok) {
                 const mensagens = await res.json();
                 mensagens.forEach(msg => exibirMensagem(msg));
@@ -98,7 +108,6 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Erro ao carregar histórico:', err);
         }
     }
-
 
     const btnInfoSala = document.getElementById('btn-info-sala');
 
@@ -110,7 +119,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function carregarInformacoesSala() {
         try {
-            const res = await fetch(`/api/salas/${sala.id}`);
+            const res = await fetch(`/api/salas/${sala.id}`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
             if (res.ok) {
                 const salaDados = await res.json();
                 if (salaDados.informacoesFixas && salaDados.informacoesFixas.trim() !== '') {
@@ -141,7 +154,10 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const res = await fetch(`/api/salas/${sala.id}/informacoes`, {
                 method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
                 body: JSON.stringify({ informacoesFixas: novoTexto })
             });
 
