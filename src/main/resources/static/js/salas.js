@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     const usuarioSalvo = localStorage.getItem('usuarioLogado');
-    if (!usuarioSalvo) {
+    const token = localStorage.getItem('token');
+
+    if (!usuarioSalvo || !token) {
         window.location.href = '/index.html';
         return;
     }
@@ -11,6 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Botão de Logout
     document.getElementById('btn-logout').addEventListener('click', () => {
         localStorage.removeItem('usuarioLogado');
+        localStorage.removeItem('token');
+        sessionStorage.removeItem('salaAtiva');
         window.location.href = '/index.html';
     });
 
@@ -18,7 +22,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function carregarSalas() {
         try {
-            const res = await fetch('/api/salas');
+            const res = await fetch('/api/salas', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (!res.ok) {
+                throw new Error('Não autorizado ou falha na requisição');
+            }
+
             const salas = await res.json();
 
             listaSalasContainer.innerHTML = '';

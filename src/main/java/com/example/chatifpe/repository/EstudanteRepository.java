@@ -11,4 +11,5 @@ public interface EstudanteRepository extends JpaRepository<Estudante,Long> {
 
     Optional<Estudante> findByMatricula(String matricula);
     Optional<Estudante> findByEmail(String email);
+    Optional<Estudante> findByNome(String nome);
 }

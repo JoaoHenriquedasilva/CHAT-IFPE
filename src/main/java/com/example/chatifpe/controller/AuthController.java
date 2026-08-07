@@ -7,11 +7,13 @@ import com.example.chatifpe.model.Estudante;
 import com.example.chatifpe.model.Sala;
 import com.example.chatifpe.repository.EstudanteRepository;
 import com.example.chatifpe.repository.SalaRepository;
+import com.example.chatifpe.security.TokenService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
 import java.util.Optional;
 
 @RestController
@@ -21,13 +23,16 @@ public class AuthController {
     private final EstudanteRepository estudanteRepository;
     private final SalaRepository salaRepository;
     private final PasswordEncoder passwordEncoder;
+    private final TokenService tokenService;
 
     public AuthController(EstudanteRepository estudanteRepository,
                           SalaRepository salaRepository,
-                          PasswordEncoder passwordEncoder) {
+                          PasswordEncoder passwordEncoder,
+                          TokenService tokenService) {
         this.estudanteRepository = estudanteRepository;
         this.salaRepository = salaRepository;
         this.passwordEncoder = passwordEncoder;
+        this.tokenService = tokenService;
     }
 
     @PostMapping("/cadastrar")
@@ -61,7 +66,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginDTO dto) {
-        Optional<Estudante> estudanteOptional = estudanteRepository.findByEmail(dto.getEmail());
+        Optional<Estudante> estudanteOptional = estudanteRepository.findByEmail(dto.email());
 
         if (estudanteOptional.isEmpty()) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("E-mail ou senha inválidos!");
@@ -69,19 +74,20 @@ public class AuthController {
 
         Estudante estudante = estudanteOptional.get();
 
-        if (!passwordEncoder.matches(dto.getSenha(), estudante.getSenha())) {
+        if (!passwordEncoder.matches(dto.senha(), estudante.getSenha())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("E-mail ou senha inválidos!");
         }
 
-        LoginResponseDTO response = new LoginResponseDTO(
-                estudante.getId(),
-                estudante.getNome(),
-                estudante.getEmail(),
-                estudante.getMatricula(),
-                estudante.getSala().getId(),
-                estudante.getSala().getNome()
-        );
+        String token = tokenService.gerarToken(estudante);
 
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(Map.of(
+                "token", token,
+                "id", estudante.getId(),
+                "nome", estudante.getNome(),
+                "email", estudante.getEmail(),
+                "matricula", estudante.getMatricula(),
+                "salaId", estudante.getSala().getId(),
+                "salaNome", estudante.getSala().getNome()
+        ));
     }
 }

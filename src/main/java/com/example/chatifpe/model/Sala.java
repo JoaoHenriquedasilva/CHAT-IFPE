@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "td_sala")
 public class Sala {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -15,41 +16,45 @@ public class Sala {
     @Column(length = 255)
     private String descricao;
 
-    public Sala(){
+    @Column(columnDefinition = "TEXT")
+    private String informacoesFixas;
 
-    }
-    public Sala(String nome, String descricao){
+    public Sala() {}
+
+    public Sala(String nome, String descricao) {
         this.nome = nome;
         this.descricao = descricao;
     }
-    public Long getId(){
+
+    public Long getId() {
         return id;
     }
-    public void setId(Long id){
+
+    public void setId(Long id) {
         this.id = id;
     }
-    public String getNome(){
+
+    public String getNome() {
         return nome;
     }
-    public void setNome(){
+
+    public void setNome(String nome) {
         this.nome = nome;
     }
-    public String getDescricao(){
+
+    public String getDescricao() {
         return descricao;
     }
-    public void setDescricao(){
+
+    public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
 
+    public String getInformacoesFixas() {
+        return informacoesFixas;
+    }
 
-
-
-
-
-
-
-
-
-
-
+    public void setInformacoesFixas(String informacoesFixas) {
+        this.informacoesFixas = informacoesFixas;
+    }
 }

@@ -58,8 +58,11 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             if (res.ok) {
-                const usuario = await res.json();
-                localStorage.setItem('usuarioLogado', JSON.stringify(usuario));
+                const dados = await res.json();
+
+                localStorage.setItem('token', dados.token);
+                localStorage.setItem('usuarioLogado', JSON.stringify(dados));
+
                 window.location.href = '/salas.html';
             } else {
                 const erro = await res.text();
